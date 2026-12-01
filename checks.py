@@ -1,5 +1,6 @@
 from helpers import gen_value_cards
 
+
 def check_flush(hand):
     type_keeper = []
     type_keeper.append(hand[0][1])

@@ -1,8 +1,10 @@
 from cards import gen_deck,shufle_deck,deal_cards,change_cards,create_hands
 from cards import take_cards_back,return_cards,get_comp_chosen_indexes
 from checks import check_flush,check_strong_hand,check_scoers
-from logs import show_players_hand,get_want_to_replace,show_turn_begining,show_card_replays,show_final_hand,show_winner,add_and_show_score,show_end_winner
+from logs import show_players_hand,get_want_to_replace,show_turn_begining,show_card_replays
+from logs import show_final_hand,show_winner,add_and_show_score,show_end_winner,show_game_opning
 def run_game():
+    show_game_opning()
     deck = gen_deck()
     count = 0
     player_score = 0

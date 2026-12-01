@@ -1,6 +1,9 @@
 from checks import check_empty
 from cards import split_inputs,validate_input
 
+def show_game_opning():
+    print("========== PEKER GAME ===========")
+
 def show_players_hand(hand):
     print("Your hand:",end=" ")
     for i in range(len(hand)):

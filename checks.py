@@ -68,14 +68,15 @@ def check_normal_strong_hand(comp_hand,player_hand):
         else:
             comp += function(comp_values)
             player += function(player_values)
-    if comp == 0 and player == 0:
-        comp += check_total(comp_values)
-        player += check_total(player_values)
     if comp > player:
         return "computer"
     elif player > comp:
         return "player"
     return int(player)
+
+def sort_by_freq_and_by_num(values:list,serious_values:list):
+    sordet_serious_values = sorted(serious_values,key=lambda v: (values.count(v),v),reverse=True)
+    return sordet_serious_values
 
 def check_strong_hand(comp_hand,player_hand):
     strong_hand = check_normal_strong_hand(comp_hand,player_hand)
@@ -83,19 +84,21 @@ def check_strong_hand(comp_hand,player_hand):
         return strong_hand
     comp_values = gen_value_cards(comp_hand)
     player_values = gen_value_cards(player_hand)
-    comp = get_values_list(comp_values)
-    player = get_values_list(player_values)
+    comp = get_serious_values(comp_values)
+    player = get_serious_values(player_values)
+    sorted_comp = sort_by_freq_and_by_num(comp_values,comp)
+    sorted_player = sort_by_freq_and_by_num(player_values,player)
     for i in range(len(player)):
-        if comp[i] > player[i]:
+        if sorted_comp[i] > sorted_player[i]:
             return "computer"
-        elif comp[i] < player[i]:
+        elif sorted_comp[i] < sorted_player[i]:
             return "player"
         else:
             "draw!"
 
 
 
-def get_values_list(values):
+def get_serious_values(values):
     values_list = []
     for value in values:
         if values.count(value) > 1:
@@ -105,3 +108,9 @@ def get_values_list(values):
             values_list.append(value)
     return values_list
 
+def check_scoers(comp,player):
+    if comp >= 6:
+        return "computer"
+    elif player >= 6:
+        return "player"
+    return None

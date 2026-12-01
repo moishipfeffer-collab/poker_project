@@ -20,7 +20,7 @@ def get_want_to_replace():
         print("Invalid choice. Enter up to 3 different positions from 1 to 5.")
 
 def show_turn_begining(count,player_score,comp_score):
-    print(f"Hand {count+1} of 10 | Score: You {player_score} - Computer {comp_score}\n")
+    print(f"\n\nHand {count+1} of 10 | Score: You {player_score} - Computer {comp_score}\n")
 
 
 def show_card_replays(player,comp):
@@ -46,3 +46,4 @@ def add_and_show_score(winner,player,comp):
     elif winner == "computer":
         comp += 1
     print(f"Score: You {player} - Computer {comp}")
+    return player,comp

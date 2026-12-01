@@ -1,6 +1,6 @@
 from cards import gen_deck,shufle_deck,deal_cards,change_cards,create_hands
 from cards import take_cards_back,return_cards,get_comp_chosen_indexes
-from checks import check_flush
+from checks import check_flush,check_strong_hand
 from logs import show_players_hand,get_want_to_replace,show_turn_begining,show_card_replays,show_final_hand
 def run_game():
     deck = gen_deck()
@@ -22,6 +22,8 @@ def run_game():
         show_card_replays(len(choise),len(chosen_indexes))
         show_final_hand(player["hand"],"player")
         show_final_hand(computer["hand"],"comp")
+        strong_hand = check_strong_hand(computer["hand"],player["hand"])
+        print(f"{strong_hand}!!!!!!!!\n\n\n")
         cards = take_cards_back([player["hand"],computer["hand"]])
         return_cards(cards,deck)
         count += 1

@@ -1,5 +1,4 @@
-from checks import check_dubble,check_empty
-from helpers import gen_value_cards
+from helpers import gen_value_cards,validate_input,split_inputs,get_lown_values,get_sorted_values,check_dubble,check_empty
 import random 
 
 def gen_deck():
@@ -31,26 +30,6 @@ def deal_cards(deck:list,hands:list[list]):
     for hand in hands:
         add_cards_to_hand(hand,deck,5)
 
-
-
-def split_inputs(inputs:str):
-    try:
-        splited_nums = inputs.split()
-        return splited_nums
-    except ValueError:
-        return False
-
-
-def validate_input(splited_nums:list):
-    if check_dubble(splited_nums):
-        return False
-    for num in splited_nums:
-        try:
-            if int(num) > 5 or int(num) < 1  or len(splited_nums) > 3:
-                return False
-        except ValueError:
-            return False
-    return True
 
 
 def get_cards_by_index(chosen_indexes:list,hand:list):
@@ -86,17 +65,6 @@ def return_cards(cards:list,deck:list):
     for card in cards:
         deck.append(card)
 
-
-def get_sorted_values(value_deck):
-    sorted_list = sorted(value_deck,key=lambda c: c)
-    return sorted_list
-
-def get_lown_values(value_deck):
-    lown_values = [] 
-    for value in value_deck:
-        if value_deck.count(value) == 1:
-            lown_values.append(value)
-    return lown_values
 
 def get_lowest_indexes(lown_values,value_deck):
     indexes = []

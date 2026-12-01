@@ -1,4 +1,4 @@
-from helpers import gen_value_cards
+from helpers import gen_value_cards,get_serious_values,sort_by_freq_and_by_num,check_dubble,check_empty
 
 
 def check_flush(hand):
@@ -10,19 +10,6 @@ def check_flush(hand):
         type_keeper.append(card[1])
     return 4
 
-def check_empty(input:str):
-    if not input:
-        return False
-    else:
-        return True
-
-def check_dubble(nums:list):
-    num_keeper = []
-    for num in nums:
-        if num in num_keeper:
-            return 1
-        num_keeper.append(num)
-    return 0
 
 def check_quartet(values:list):
     for value in values:
@@ -74,10 +61,6 @@ def check_normal_strong_hand(comp_hand,player_hand):
         return "player"
     return int(player)
 
-def sort_by_freq_and_by_num(values:list,serious_values:list):
-    sordet_serious_values = sorted(serious_values,key=lambda v: (values.count(v),v),reverse=True)
-    return sordet_serious_values
-
 def check_strong_hand(comp_hand,player_hand):
     strong_hand = check_normal_strong_hand(comp_hand,player_hand)
     if type(strong_hand) == str:
@@ -98,15 +81,6 @@ def check_strong_hand(comp_hand,player_hand):
 
 
 
-def get_serious_values(values):
-    values_list = []
-    for value in values:
-        if values.count(value) > 1:
-            if value not in values_list:
-                values_list.append(value)            
-        else:
-            values_list.append(value)
-    return values_list
 
 def check_scoers(comp,player):
     if comp >= 6:

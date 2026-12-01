@@ -1,8 +1,6 @@
-from checks import check_empty
-from cards import split_inputs,validate_input
-
+from helpers import check_empty,split_inputs,validate_input
 def show_game_opning():
-    print("========== PEKER GAME ===========")
+    print("\n========== POKER GAME ===========")
 
 def show_players_hand(hand):
     print("Your hand:",end=" ")
@@ -23,7 +21,7 @@ def get_want_to_replace():
         print("Invalid choice. Enter up to 3 different positions from 1 to 5.")
 
 def show_turn_begining(count,player_score,comp_score):
-    print(f"\n\nHand {count+1} of 10 | Score: You {player_score} - Computer {comp_score}\n")
+    print(f"\n-----------------------------------------------\nHand {count+1} of 10 | Score: You {player_score} - Computer {comp_score}\n")
 
 
 def show_card_replays(player,comp):

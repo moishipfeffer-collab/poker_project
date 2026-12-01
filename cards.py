@@ -1,3 +1,4 @@
+from checks import check_dubble,check_empty
 import random 
 
 def gen_deck():
@@ -48,13 +49,6 @@ def split_inputs(inputs:str):
     except ValueError:
         return False
 
-def check_dubble(splited_nums:list):
-    num_keeper = []
-    for num in splited_nums:
-        if num in num_keeper:
-            return False
-        num_keeper.append(num)
-    return True
 
 def validate_input(splited_nums:list):
     if not check_dubble(splited_nums):
@@ -67,13 +61,8 @@ def validate_input(splited_nums:list):
             return False
     return True
 
-def check_empty(input:str):
-    if not input:
-        return False
-    else:
-        return True
 
-def check_want_to_replace():
+def get_want_to_replace():
     while True:
         choise = input("Replace up to 3 cards (Enter to keep all) > ").strip()
         if not check_empty(choise):
@@ -115,3 +104,20 @@ def take_cards_back(hands:list[list]):
 def return_cards(cards:list,deck:list):
     for card in cards:
         deck.append(card)
+
+def gen_value_cards(cards:list):
+    value_deck = []
+    value_dict = {"J":11,"Q":12,"K":13,"A":14}
+    for card in cards:
+        if card[0] in ["J","Q","K","A"]:
+            value_deck.append(value_dict[card[0]])
+        else:
+            value_deck.append(int(card[0]))
+    return value_deck
+
+
+def get_3_lowest(comp_hand):
+    
+    sorted_list = sorted(comp_hand,key=lambda c: int(c[0]))
+    return sorted_list[:3]
+

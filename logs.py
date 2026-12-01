@@ -37,5 +37,12 @@ def show_final_hand(hand,player_type):
         else:
             print(hand[i])
 
-# You win the hand!
-# Score: You 1 - Computer 0
+def show_winner(winner):
+    print(f"{winner} win the hand!")
+
+def add_and_show_score(winner,player,comp):
+    if winner == "player":
+        player += 1
+    elif winner == "computer":
+        comp += 1
+    print(f"Score: You {player} - Computer {comp}")

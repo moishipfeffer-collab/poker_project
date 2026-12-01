@@ -54,7 +54,7 @@ def check_tow_dubles(values:list):
 def check_total(values:list):
     return sum(values)
 
-def check_strong_hand(comp_hand,player_hand):
+def check_normal_strong_hand(comp_hand,player_hand):
     comp_values = gen_value_cards(comp_hand)
     player_values = gen_value_cards(player_hand)
     player = 0
@@ -75,10 +75,33 @@ def check_strong_hand(comp_hand,player_hand):
         return "computer"
     elif player > comp:
         return "player"
-    return None
+    return int(player)
+
+def check_strong_hand(comp_hand,player_hand):
+    strong_hand = check_normal_strong_hand(comp_hand,player_hand)
+    if type(strong_hand) == str:
+        return strong_hand
+    comp_values = gen_value_cards(comp_hand)
+    player_values = gen_value_cards(player_hand)
+    comp = get_values_list(comp_values)
+    player = get_values_list(player_values)
+    for i in range(len(player)):
+        if comp[i] > player[i]:
+            return "computer"
+        elif comp[i] < player[i]:
+            return "player"
+        else:
+            "draw!"
 
 
 
+def get_values_list(values):
+    values_list = []
+    for value in values:
+        if values.count(value) > 1:
+            if value not in values_list:
+                values_list.append(value)            
+        else:
+            values_list.append(value)
+    return values_list
 
-    
-    

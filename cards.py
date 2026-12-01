@@ -32,16 +32,6 @@ def deal_cards(deck:list,hands:list[list]):
 
 
 
-def show_players_hand(hand):
-    print("Your hand:",end=" ")
-    for i in range(len(hand)):
-        if i % (len(hand) - 1) != 0 or i == 0:
-            print(f"[{i+1}] {hand[i]}",end=" ")
-        else:
-            print(f"[{i+1}] {hand[i]}")
-
-
-
 def split_inputs(inputs:str):
     try:
         splited_nums = inputs.split()
@@ -62,16 +52,6 @@ def validate_input(splited_nums:list):
     return True
 
 
-def get_want_to_replace():
-    while True:
-        choise = input("Replace up to 3 cards (Enter to keep all) > ").strip()
-        if not check_empty(choise):
-            return choise
-        splited_nums = split_inputs(choise)
-        if splited_nums and validate_input(splited_nums):
-            return choise
-        print("Invalid choice. Enter up to 3 different positions from 1 to 5.")
-
 def get_cards_by_index(chosen_indexes:list,hand:list):
     chosen_cards = []
     for i in range(len(hand)):
@@ -79,14 +59,14 @@ def get_cards_by_index(chosen_indexes:list,hand:list):
             chosen_cards.append(hand[i])
     return chosen_cards
 
-def remove_cards(chosen_cards:list,hand:list):
-    for card in chosen_cards:
-        hand.remove(card)
+def change_cards_index(chosen_cards:list,hand:list,deck):
+    for i in range(len(hand)):
+        if hand[i] in chosen_cards:
+            hand[i] = deck.pop(0)
 
 def change_cards(chosen_indexes:list,hand:list,deck):
     chosen_cards = get_cards_by_index(chosen_indexes,hand)
-    remove_cards(chosen_cards,hand)
-    add_cards_to_hand(hand,deck,len(chosen_cards))
+    change_cards_index(chosen_cards,hand,deck)
     return_cards(chosen_cards,deck)
 
 def create_hands():
@@ -111,13 +91,36 @@ def gen_value_cards(cards:list):
     for card in cards:
         if card[0] in ["J","Q","K","A"]:
             value_deck.append(value_dict[card[0]])
+        elif card[1] == "0":
+            value_deck.append(10)
         else:
             value_deck.append(int(card[0]))
     return value_deck
 
+def get_sorted_values(value_deck):
+    sorted_list = sorted(value_deck,key=lambda c: c)
+    return sorted_list
 
-def get_3_lowest(comp_hand):
-    
-    sorted_list = sorted(comp_hand,key=lambda c: int(c[0]))
-    return sorted_list[:3]
+def get_lown_values(value_deck):
+    lown_values = [] 
+    for value in value_deck:
+        if value_deck.count(value) == 1:
+            lown_values.append(value)
+    return lown_values
+
+def get_lowest_indexes(lown_values,value_deck):
+    indexes = []
+    sorted_list = get_sorted_values(lown_values)
+    three_values = sorted_list[:3]
+    for i in range(len(three_values)):
+        indexes.append(str(value_deck.index(three_values[i])+1))
+    return indexes       
+
+
+def get_comp_chosen_indexes(comp_hand:list):
+    value_deck = gen_value_cards(comp_hand)
+    lown_values = get_lown_values(value_deck)
+    indexes = get_lowest_indexes(lown_values,value_deck)
+    return indexes
+
 

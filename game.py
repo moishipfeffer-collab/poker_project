@@ -1,20 +1,27 @@
-from cards import gen_deck,shufle_deck,deal_cards,show_players_hand,get_want_to_replace,change_cards,create_hands
-from cards import take_cards_back,return_cards,get_3_lowest
+from cards import gen_deck,shufle_deck,deal_cards,change_cards,create_hands
+from cards import take_cards_back,return_cards,get_comp_chosen_indexes
 from checks import check_flush
+from logs import show_players_hand,get_want_to_replace,show_turn_begining,show_card_replays,show_final_hand
 def run_game():
     deck = gen_deck()
     count = 0
+    player_score = 0
+    comp_score = 0
     while count < 10:
         shufle_deck(deck)
         player,computer = create_hands()
         deal_cards(deck,[player["hand"],computer["hand"]])
+        show_turn_begining(count,player_score,comp_score)
         show_players_hand(player["hand"])
         choise = get_want_to_replace()
         if choise:
             change_cards(choise,player["hand"],deck)
         if not check_flush(computer["hand"]):
-            chosen_indexes = get_3_lowest(computer["hand"])
+            chosen_indexes = get_comp_chosen_indexes(computer["hand"])
             change_cards(chosen_indexes,computer["hand"],deck)
+        show_card_replays(len(choise),len(chosen_indexes))
+        show_final_hand(player["hand"],"player")
+        show_final_hand(computer["hand"],"comp")
         cards = take_cards_back([player["hand"],computer["hand"]])
         return_cards(cards,deck)
         count += 1

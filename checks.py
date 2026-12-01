@@ -33,7 +33,7 @@ def check_full_house(values:list):
     for value in values:
         if values.count(value) < 2:
             return 0
-        if values.count(value) > 3:
+        if values.count(value) >= 3:
             return 5
 
 def check_threesome(values:list):
@@ -62,8 +62,7 @@ def check_normal_strong_hand(comp_hand,player_hand):
     cheking_functions = [check_quartet,check_full_house,check_flush,check_threesome,check_tow_dubles,check_dubble]
     for function in cheking_functions:
         if function == check_flush:
-            comp += function(comp_hand)
-            
+            comp += function(comp_hand)            
             player += function(player_hand)
         else:
             comp += function(comp_values)

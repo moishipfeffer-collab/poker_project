@@ -47,3 +47,6 @@ def add_and_show_score(winner,player,comp):
         comp += 1
     print(f"Score: You {player} - Computer {comp}")
     return player,comp
+
+def show_end_winner(winner:str):
+    print(f"==== {winner.upper()} WINS THE GAME! ==== ")

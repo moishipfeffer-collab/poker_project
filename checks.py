@@ -28,7 +28,7 @@ def check_full_house(values:list):
     for value in values:
         if values.count(value) < 2:
             return 0
-        if values.count(value) >= 3:
+        if values.count(value) == 3:
             return 5
 
 def check_threesome(values:list):

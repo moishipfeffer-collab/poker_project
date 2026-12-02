@@ -36,6 +36,8 @@ def validate_input(splited_nums:list):
     if check_dubble(splited_nums):
         return False
     for num in splited_nums:
+        if len(num) > 1:
+            return False
         try:
             if int(num) > 5 or int(num) < 1  or len(splited_nums) > 3:
                 return False
@@ -67,3 +69,4 @@ def check_empty(input:str):
         return False
     else:
         return True
+

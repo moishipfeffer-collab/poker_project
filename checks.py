@@ -3,10 +3,17 @@ from helpers import gen_value_cards,get_serious_values,sort_by_freq_and_by_num,c
 
 def check_flush(hand):
     type_keeper = []
-    type_keeper.append(hand[0][1])
+    if hand[0][1] != "0":
+        type_keeper.append(hand[0][1])
+    else:
+        type_keeper.append(hand[0][2])
     for card in hand:
-        if card[1] not in type_keeper:
-            return 0
+        if card[1] != "0":
+            shape = card[1]
+        else:
+            shape = card[2]
+        if shape not in type_keeper:
+                return 0
         type_keeper.append(card[1])
     return 4
 

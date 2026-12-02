@@ -1,4 +1,5 @@
-from helpers import check_empty,split_inputs,validate_input
+from helpers.helpers import check_empty,split_inputs,validate_input
+
 def show_game_opning():
     print("\n========== POKER GAME ===========")
 
